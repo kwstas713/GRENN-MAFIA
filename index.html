@@ -1,0 +1,335 @@
+﻿<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Κηπουρικές υπηρεσίες: συντήρηση κήπων, πολυκατοικιών και επαγγελματικών χώρων. Αξιόπιστη δουλειά, σταθερά πακέτα." />
+  <title>Green Mafia · Κηπουρικές Υπηρεσίες</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1b33;
+      --text:#e9eefb;
+      --muted:#b8c3e0;
+      --accent:#6ee7b7;
+      --accent2:#60a5fa;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";background:radial-gradient(1200px 700px at 20% -10%, rgba(96,165,250,.35), transparent 60%),radial-gradient(1000px 600px at 90% 10%, rgba(110,231,183,.25), transparent 55%),var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:22px}
+    header{position:sticky;top:0;backdrop-filter:saturate(120%) blur(10px);background:linear-gradient(to bottom, rgba(11,18,32,.85), rgba(11,18,32,.55));border-bottom:1px solid var(--line);z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg, var(--accent), var(--accent2));box-shadow:0 10px 30px rgba(96,165,250,.25)}
+    .navlinks{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    .navlinks a{color:var(--muted);font-weight:600;font-size:14px;padding:8px 10px;border-radius:12px}
+    .navlinks a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+    .hero{padding:44px 0 24px}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    @media (max-width: 900px){.grid{grid-template-columns:1fr;}}
+
+    .card{background:linear-gradient(180deg, rgba(15,27,51,.92), rgba(15,27,51,.72));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .pad{padding:22px}
+
+    h1{margin:0 0 10px;font-size:44px;line-height:1.05}
+    @media (max-width: 520px){h1{font-size:36px}}
+    .sub{color:var(--muted);font-size:16px;line-height:1.6;margin:0 0 18px}
+
+    .pillrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:var(--muted);font-weight:650;font-size:13px}
+    .dot{width:10px;height:10px;border-radius:999px;background:var(--accent)}
+
+    .ctaRow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:12px 14px;font-weight:800;cursor:pointer}
+    .btnPrimary{background:linear-gradient(135deg, var(--accent), var(--accent2));color:#06111f}
+    .btnPrimary:hover{filter:brightness(1.05)}
+    .btnGhost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.12)}
+    .btnGhost:hover{background:rgba(255,255,255,.09)}
+
+    .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width: 520px){.mini{grid-template-columns:1fr;}}
+    .mini .item{padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05)}
+    .k{font-size:13px;color:var(--muted);font-weight:700;margin:0}
+    .v{font-size:15px;font-weight:800;margin:6px 0 0}
+
+    section{padding:18px 0}
+    h2{margin:0 0 12px;font-size:24px}
+    .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width: 900px){.cols{grid-template-columns:1fr;}}
+
+    .service{padding:18px}
+    .service h3{margin:0 0 6px;font-size:18px}
+    .service p{margin:0;color:var(--muted);line-height:1.55}
+
+    .pricegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media (max-width: 900px){.pricegrid{grid-template-columns:1fr;}}
+    .plan{padding:18px;position:relative;overflow:hidden}
+    .plan .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:rgba(110,231,183,.10);border:1px solid rgba(110,231,183,.20);color:var(--text);font-weight:800;font-size:12px}
+    .plan h3{margin:10px 0 6px;font-size:18px}
+    .plan .money{font-size:28px;font-weight:900;margin:8px 0}
+    .plan ul{margin:10px 0 0;padding-left:18px;color:var(--muted);line-height:1.7}
+    .plan li{margin:4px 0}
+
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width: 900px){.split{grid-template-columns:1fr;}}
+
+    label{display:block;font-weight:800;font-size:13px;margin:12px 0 8px}
+    input, textarea, select{width:100%;padding:12px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--text);outline:none}
+    textarea{min-height:110px;resize:vertical}
+    input::placeholder, textarea::placeholder{color:rgba(233,238,251,.55)}
+
+    .note{color:var(--muted);font-size:13px;line-height:1.55;margin-top:10px}
+    footer{padding:28px 0 40px;color:var(--muted);font-size:13px}
+    .hr{height:1px;background:var(--line);margin:18px 0}
+
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);color:var(--muted);font-weight:700;font-size:12px}
+
+    /* Small accessibility improvement */
+    :focus-visible{outline:2px solid rgba(110,231,183,.65);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Αρχική">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Κηπουρικές Υπηρεσίες | <span style="opacity:.9">Green Mafia</span></span>
+      </a>
+      <nav class="navlinks" aria-label="Μενού">
+        <a href="#services">Υπηρεσίες</a>
+        <a href="#pricing">Τιμές</a>
+        <a href="#work">Πώς δουλεύω</a>
+        <a href="#contact">Επικοινωνία</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="grid">
+        <div class="card pad">
+          <h1>Κήποι που δείχνουν <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;">φροντισμένοι</span> όλο τον χρόνο.</h1>
+          <p class="sub">Αναλαμβάνω <b>συντήρηση κήπων</b>, <b>πολυκατοικιών</b> και <b>επαγγελματικών χώρων</b> με σταθερά πακέτα και καθαρή συνεννόηση. Δουλεύω στην περιοχή <b>Θεσσαλονίκη & Χαλκιδική</b>.</p>
+
+          <div class="pillrow" aria-label="Πλεονεκτήματα">
+            <span class="pill"><span class="dot"></span>Σταθερά πακέτα</span>
+            <span class="pill"><span class="dot" style="background:var(--accent2)"></span>Συνέπεια & καθαριότητα</span>
+            <span class="pill"><span class="dot" style="background:#fbbf24"></span>Γρήγορη προσφορά</span>
+          </div>
+
+          <div class="ctaRow">
+            <a class="btn btnPrimary" href="#contact">Ζήτα προσφορά</a>
+            <a class="btn btnGhost" href="tel:[ΤΗΛΕΦΩΝΟ]">Κάλεσέ με: [ΤΗΛΕΦΩΝΟ]</a>
+            <a class="btn btnGhost" href="https://wa.me/[WHATSAPP]?text=%CE%9A%CE%B1%CE%BB%CE%B7%CF%83%CF%80%CE%AD%CF%81%CE%B1%2C%20%CE%B8%CE%B1%20%CE%AE%CE%B8%CE%B5%CE%BB%CE%B1%20%CF%80%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%20%CE%B3%CE%B9%CE%B1%20%CF%83%CF%85%CE%BD%CF%84%CE%AE%CF%81%CE%B7%CF%83%CE%B7%20%CE%BA%CE%AE%CF%80%CE%BF%CF%85%20%CF%83%CF%84%CE%B7%CE%BD%20%CF%80%CE%B5%CF%81%CE%B9%CE%BF%CF%87%CE%AE%20[Π%CE%B5%CF%81%CE%B9%CE%BF%CF%87%CE%AE]." target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+
+          <p class="note">*Αν δεν έχεις WhatsApp, αφαίρεσε το κουμπί ή άφησέ το. Αν δεν έχεις ακόμη νούμερο/περιοχή, βάλε placeholders και τα αλλάζουμε μετά.*</p>
+        </div>
+
+        <aside class="card pad" aria-label="Γρήγορες πληροφορίες">
+          <div class="mini">
+            <div class="item">
+              <p class="k">Περιοχή εξυπηρέτησης</p>
+              <p class="v">[Περιοχή + γύρω δήμοι]</p>
+            </div>
+            <div class="item">
+              <p class="k">Διαθεσιμότητα</p>
+              <p class="v">Δευ–Παρ · [Ώρες]</p>
+            </div>
+            <div class="item">
+              <p class="k">Πακέτα</p>
+              <p class="v">Μηνιαία / Εποχικά</p>
+            </div>
+            <div class="item">
+              <p class="k">Τιμολόγηση</p>
+              <p class="v">Σταθερή, όχι ανά ώρα</p>
+            </div>
+          </div>
+          <div class="hr"></div>
+          <div class="badge">✅ Δωρεάν εκτίμηση/προσφορά εντός 24–48 ωρών</div>
+          <div style="height:10px"></div>
+          <div class="badge">🧾 Τιμολόγιο παροχής υπηρεσιών (myDATA)</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Υπηρεσίες</h2>
+      <div class="cols">
+        <div class="card service">
+          <h3>Συντήρηση κήπου</h3>
+          <p>Κούρεμα γκαζόν, ξεχορτάριασμα, καθαρισμός, κλάδεμα θάμνων και βασική φροντίδα εποχικά.</p>
+        </div>
+        <div class="card service">
+          <h3>Πολυκατοικίες</h3>
+          <p>Σταθερό πρόγραμμα συντήρησης κοινόχρηστων χώρων, με συνέπεια και καθαριότητα μετά τη δουλειά.</p>
+        </div>
+        <div class="card service">
+          <h3>Εκτακτές εργασίες</h3>
+          <p>Κλαδέματα, καθαρισμοί οικοπέδων, απομάκρυνση κλαδιών (κατόπιν συμφωνίας).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Τιμές (ενδεικτικές)</h2>
+      <div class="pricegrid">
+        <div class="card plan">
+          <span class="tag">🏢 Πολυκατοικία · Μικρή</span>
+          <h3>Μηνιαίο πακέτο</h3>
+          <div class="money">140–160€</div>
+          <ul>
+            <li>2 επισκέψεις / μήνα</li>
+            <li>Κοινόχρηστο πράσινο</li>
+            <li>Καθαριότητα μετά</li>
+          </ul>
+        </div>
+        <div class="card plan">
+          <span class="tag" style="background:rgba(96,165,250,.10);border-color:rgba(96,165,250,.22)">🏢 Πολυκατοικία · Μεσαία</span>
+          <h3>Μηνιαίο πακέτο</h3>
+          <div class="money">170–190€</div>
+          <ul>
+            <li>2–3 επισκέψεις / μήνα</li>
+            <li>Εποχικές εργασίες</li>
+            <li>Σταθερή συνεννόηση</li>
+          </ul>
+        </div>
+        <div class="card plan">
+          <span class="tag" style="background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.22)">🏡 Ιδιώτες</span>
+          <h3>Επίσκεψη συντήρησης</h3>
+          <div class="money">120–150€</div>
+          <ul>
+            <li>Κούρεμα & καθάρισμα</li>
+            <li>Μικροκλαδέματα</li>
+            <li>Έλεγχος ποτίσματος</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Οι τιμές προσαρμόζονται ανάλογα με τετραγωνικά, πρόσβαση, απομάκρυνση κλαδιών και συχνότητα. Υλικά/φυτά δεν περιλαμβάνονται.</p>
+    </section>
+
+    <section id="work">
+      <h2>Πώς δουλεύω</h2>
+      <div class="split">
+        <div class="card pad">
+          <h3 style="margin:0 0 10px">1) Γρήγορη εκτίμηση</h3>
+          <p class="sub" style="margin:0">Μου στέλνεις 2–3 φωτογραφίες (ή κάνουμε επίσκεψη) και σου δίνω καθαρή προσφορά με πακέτο/συχνότητα.</p>
+          <div class="hr"></div>
+          <h3 style="margin:0 0 10px">2) Σταθερό πρόγραμμα</h3>
+          <p class="sub" style="margin:0">Κλείνουμε μέρες/ώρες και τηρώ πρόγραμμα. Στόχος: να είναι ο χώρος πάντα περιποιημένος, όχι «μια φορά στο τόσο».</p>
+          <div class="hr"></div>
+          <h3 style="margin:0 0 10px">3) Καθαριότητα & ενημέρωση</h3>
+          <p class="sub" style="margin:0">Αφήνω τον χώρο καθαρό και σου λέω τι χρειάζεται τον επόμενο μήνα (κλάδεμα, λίπανση, ποτίσματα).</p>
+        </div>
+        <div class="card pad">
+          <h3 style="margin:0 0 12px">Συχνές ερωτήσεις</h3>
+          <p class="sub"><b>Χρεώνεις με την ώρα;</b><br>Όχι. Δουλεύω με πακέτα/εργασία ώστε να ξέρεις ακριβώς τι πληρώνεις.</p>
+          <p class="sub"><b>Φέρνεις εργαλεία;</b><br>Ναι, βασικός εξοπλισμός περιλαμβάνεται. Ειδικά υλικά/φυτά χρεώνονται έξτρα.</p>
+          <p class="sub"><b>Δίνεις τιμολόγιο;</b><br>Ναι, τιμολόγιο παροχής υπηρεσιών (myDATA).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Επικοινωνία</h2>
+      <div class="split">
+        <div class="card pad">
+          <form id="quoteForm">
+            <div class="split" style="grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <label for="name">Ονοματεπώνυμο</label>
+                <input id="name" name="name" placeholder="π.χ. Γιώργος Παπαδόπουλος" required />
+              </div>
+              <div>
+                <label for="phone">Τηλέφωνο</label>
+                <input id="phone" name="phone" placeholder="π.χ. 69xxxxxxxx" required />
+              </div>
+            </div>
+
+            <label for="area">Περιοχή</label>
+            <input id="area" name="area" placeholder="π.χ. Θεσσαλονίκη & Χαλκιδική" required />
+
+            <label for="type">Τύπος χώρου</label>
+            <select id="type" name="type">
+              <option>Κήπος ιδιώτη</option>
+              <option>Πολυκατοικία</option>
+              <option>Επαγγελματικός χώρος</option>
+              <option>Άλλο</option>
+            </select>
+
+            <label for="msg">Λίγα λόγια (μέγεθος, συχνότητα, τι χρειάζεσαι)</label>
+            <textarea id="msg" name="msg" placeholder="π.χ. Κήπος ~200τ.μ., συντήρηση 2 φορές/μήνα, κούρεμα και καθάρισμα."></textarea>
+
+            <div class="ctaRow" style="margin-top:14px">
+              <button class="btn btnPrimary" type="submit">Αποστολή (email)</button>
+              <a class="btn btnGhost" href="tel:[ΤΗΛΕΦΩΝΟ]">Κλήση</a>
+            </div>
+
+            <p class="note">Το κουμπί «Αποστολή» ανοίγει το email σου (mailto). Αν θέλεις φόρμα που στέλνει αυτόματα, χρειάζεται φιλοξενία/φόρμα (π.χ. Formspree) — το φτιάχνουμε μετά.</p>
+          </form>
+        </div>
+
+        <div class="card pad">
+          <h3 style="margin:0 0 10px">Στοιχεία</h3>
+          <p class="sub" style="margin:0 0 10px"><b>Τηλέφωνο:</b> <a href="tel:[ΤΗΛΕΦΩΝΟ]">[ΤΗΛΕΦΩΝΟ]</a><br>
+            <b>Email:</b> <a href="mailto:[EMAIL]">[EMAIL]</a><br>
+            <b>Περιοχή:</b> Θεσσαλονίκη & Χαλκιδική
+          </p>
+          <div class="hr"></div>
+          <p class="sub" style="margin:0"><b>Instagram/Facebook:</b><br>
+            <span style="color:var(--muted)">Βάλε εδώ τα links όταν τα φτιάξεις.</span>
+          </p>
+          <div class="hr"></div>
+          <p class="note">Tip: Βάλε 6–10 φωτογραφίες «πριν/μετά». Οι πελάτες αποφασίζουν με εικόνα.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="hr"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+        <div>© <span id="year"></span> Green Mafia · Κηπουρικές Υπηρεσίες</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <span class="badge">📍 Θεσσαλονίκη & Χαλκιδική</span>
+          <span class="badge">🧾 Τιμολόγιο</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mailto form submit
+    const form = document.getElementById('quoteForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const area = document.getElementById('area').value.trim();
+      const type = document.getElementById('type').value;
+      const msg = document.getElementById('msg').value.trim();
+
+      const subject = encodeURIComponent(`Αίτημα προσφοράς (${type}) - ${area}`);
+      const body = encodeURIComponent(
+        `Ονοματεπώνυμο: ${name}\n` +
+        `Τηλέφωνο: ${phone}\n` +
+        `Περιοχή: ${area}\n` +
+        `Τύπος χώρου: ${type}\n\n` +
+        `Μήνυμα:\n${msg || '-'}\n\n` +
+        `Στάλθηκε από τη φόρμα της ιστοσελίδας.`
+      );
+
+      // Replace [EMAIL] below with your real email
+      window.location.href = `mailto:[EMAIL]?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
